@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f5f5f0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Минималистичный персональный трекер: 13 недель подготовки к модельной карьере">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="MODEL 13">
-  <meta name="description" content="Минималистичный персональный трекер: 13 недель подготовки к модельной карьере">
   <title>MODEL / 13 — Мой трекер</title>
   <style>
     :root { --bg:#f5f5f0; --paper:#fff; --ink:#1b2120; --soft:#69716b; --line:#e8eae4; --accent:#dfff85; --accentDark:#273b19; --faint:#f0f2ed; --red:#a04f41; --r:22px; }
@@ -150,6 +150,103 @@
       .toast{bottom:100px;}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+  
+
+    /* MODEL 13 · clean black-and-white interface */
+    :root { --bg:#fff; --paper:#fff; --ink:#111; --soft:#686868; --line:#e4e4e4; --accent:#111; --accentDark:#111; --faint:#fafafa; --red:#333; --r:10px; }
+    html,body { background:#fff;color:#111; }
+    body { font-size:14px;line-height:1.5; padding-bottom:100px; }
+    button,input,textarea { accent-color:#111; }
+    button:focus-visible,input:focus-visible,textarea:focus-visible { outline:2px solid #111;outline-offset:2px; }
+    .wrap { max-width:940px;padding:20px 20px 28px; }
+    header { margin-bottom:22px; }
+    .brand { font-size:20px;letter-spacing:-.3px;font-weight:800; }
+    .brand span { background:#111;color:#fff;border-radius:3px; }
+    .headerRight { font-size:12px;color:#777; }
+    .circle { background:#111; }
+    .desktopNav { border:1px solid #ededed;background:#f7f7f7;border-radius:9px; }
+    .tabBtn { color:#666;font-weight:650;border-radius:6px; }
+    .tabBtn.on { background:#fff;color:#111;box-shadow:none; }
+    h1 { font-size:clamp(29px,4.2vw,40px);letter-spacing:-1.2px;font-weight:800; }
+    h2 { font-size:20px;letter-spacing:-.5px; }
+    h3 { font-size:16px;letter-spacing:-.25px; }
+    .eyebrow,.habitGroup { font-size:11px;letter-spacing:1px;font-weight:750;color:#777; }
+    .sub,.hero .sub,.hero .eyebrow,.muted,.tiny,.taskHint { color:#777; }
+    .hero,.panel,.stat { background:#fff;color:#111;border:1px solid #e1e1e1;border-radius:10px;box-shadow:none; }
+    .hero { display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:center;gap:14px;padding:20px; }
+    .hero h1 { margin:6px 0 4px; }
+    .heroSmall { margin-top:12px;gap:7px; }
+    .darkPill,.badge,.weekChip { background:#f8f8f8;color:#444;border:1px solid #e7e7e7;border-radius:6px;font-weight:650;padding:6px 9px; }
+    .dayRing { width:86px;height:86px; }
+    .dayRing svg { width:86px;height:86px; }
+    .ringLabel strong { font-size:23px;letter-spacing:-.7px;font-weight:780; }
+    .ringLabel small { color:#777;font-size:9px;font-weight:600; }
+    .twoCols,.weekPanel { gap:14px; }
+    .twoCols { grid-template-columns:minmax(0,1.25fr) minmax(270px,.8fr);margin-top:14px; }
+    .stack { gap:14px; }
+    .panel { padding:19px; }
+    .panelHeader { margin-bottom:12px; }
+    .taskRow { padding:10px 0;min-height:50px;border-bottom:1px solid #ededed; }
+    .taskName { font-size:14px;font-weight:690; }
+    .check { width:22px;height:22px;border-radius:5px;border:1.5px solid #bbb; }
+    .check svg { width:14px;height:14px; }
+    .taskRow input:checked+.check { background:#111;color:#fff;border-color:#111; }
+    .taskRow input:checked~.taskText .taskName { color:#777;text-decoration-color:#888; }
+    .taskRow:has(input:focus-visible) .check { outline:2px solid #111;outline-offset:2px; }
+    .habitGroup { margin:17px 0 6px; }
+    .daySwitch { background:#f6f6f6;border-radius:7px; }
+    .miniBtn { border-radius:5px;color:#444; }
+    .miniBtn:not(:disabled):hover { background:#eaeaea; }
+    .trainDot { border:1px dashed #d4d4d4;background:#fafafa;color:#aaa;border-radius:8px; }
+    .trainDot.done { background:#111;border:1px solid #111;color:#fff; }
+    .primaryBtn { background:#111;color:#fff;border:1px solid #111;padding:11px 14px;border-radius:7px;font-size:13px;font-weight:650; }
+    .primaryBtn:hover { background:#333; }
+    .softBtn { background:#fff;color:#111;border:1px solid #dedede;border-radius:7px;font-size:13px;font-weight:650;padding:10px 13px; }
+    .softBtn:hover { background:#fafafa; }
+    .plainBtn { color:#555; }
+    .weightInput,.noteArea,.simpleInput { background:#fff;color:#111;border:1px solid #d8d8d8;border-radius:7px; }
+    .kgLabel { color:#777; }
+    .milestone { border-radius:8px;background:#fafafa;border:1px solid #e9e9e9; }
+    .barOuter { background:#eaeaea;border-radius:4px; }
+    .barInner { background:#111;border-radius:4px; }
+    .weekBtn { background:#fff;border:1px solid #dedede;border-radius:7px;color:#777; }
+    .weekBtn b { color:#111; }
+    .weekBtn.selected { background:#111;color:#fff;border-color:#111; }
+    .weekBtn.selected b { color:#fff; }
+    .weekBtn.complete:not(.selected) { border-color:#999;background:#f4f4f4;color:#111; }
+    .weekTask { border-bottom:1px solid #eee; }
+    .weekTask small { color:#777; }
+    .stat { padding:17px; }
+    .stat small,.chart text { color:#777;fill:#777; }
+    .notice { background:#fafafa;color:#666;border:1px solid #e6e6e6;border-radius:8px; }
+    .fineprint { color:#777; }
+    .footer { color:#999;margin-top:18px; }
+    .toast { background:#111;color:#fff;box-shadow:none;border-radius:7px; }
+    @media(max-width:790px) {
+      .twoCols,.weekPanel { grid-template-columns:1fr; }
+      .hero { grid-template-columns:minmax(0,1fr) 88px; }
+      .dayRing,.dayRing svg { width:86px;height:86px; }
+    }
+    @media(max-width:580px) {
+      body { padding-bottom:95px; }
+      .wrap { padding:16px 13px 26px; }
+      header { margin-bottom:15px; }
+      .headerRight { font-size:10px; }
+      .hero { min-height:0;grid-template-columns:minmax(0,1fr) 76px;padding:16px;gap:8px;border-radius:10px; }
+      .hero h1 { font-size:31px;letter-spacing:-1.1px; }
+      .hero .sub { font-size:12px; }
+      .dayRing,.dayRing svg { width:76px;height:76px; }
+      .ringLabel strong { font-size:21px; }
+      .ringLabel small { font-size:8px; }
+      .darkPill { padding:5px 7px;font-size:10px; }
+      .panel { padding:15px;border-radius:10px; }
+      .twoCols,.stack { gap:11px; }
+      .progressTop { gap:9px; }
+      .stat { padding:13px; }
+      .mobileNav { background:#fff;border-top:1px solid #ddd;box-shadow:none;padding:7px 12px calc(7px + env(safe-area-inset-bottom)); }
+      .navitem { font-size:10px;color:#777;border-radius:7px; }
+      .navitem.on { background:#f2f2f2;color:#111; }
+    }
   </style>
 </head>
 <body>
@@ -318,8 +415,8 @@
     const radius=70,circle=2*Math.PI*radius,week=weeks[w];
     const days=workoutDays(w);const iToday=days.includes(d);
     $('#page-today').innerHTML=`
-      <div class="hero"><div><div class="eyebrow">ТВОЙ ПУТЬ К МОДЕЛЬНОЙ КАРЬЕРЕ</div><h1>День ${num} <span style="color:#95ab86;font-size:.62em;font-weight:650;letter-spacing:-1px">/ 91</span></h1><p class="sub">Без гонки за идеалом. Только конкретные действия и прогресс.</p><div class="heroSmall"><span class="darkPill">Неделя ${w+1} из 13</span><span class="darkPill">Цель: ${esc(data.goal)} кг*</span></div></div>
-      <div class="dayRing" aria-label="${coreDone} из ${coreCount} основных привычек"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="${radius}" fill="none" stroke="#3c4c42" stroke-width="12"/><circle class="ringFg" cx="90" cy="90" r="${radius}" fill="none" stroke="#dfff85" stroke-width="12" stroke-linecap="round" stroke-dasharray="${circle}" stroke-dashoffset="${circle*(1-coreDone/coreCount)}"/></svg><div class="ringLabel"><strong>${coreDone}/${coreCount}</strong><small>главных дел</small></div></div></div>
+      <div class="hero"><div><div class="eyebrow">ТВОЙ ПУТЬ К МОДЕЛЬНОЙ КАРЬЕРЕ</div><h1>День ${num} <span style="color:#777777;font-size:.62em;font-weight:650;letter-spacing:-1px">/ 91</span></h1><p class="sub">Без гонки за идеалом. Только конкретные действия и прогресс.</p><div class="heroSmall"><span class="darkPill">Неделя ${w+1} из 13</span><span class="darkPill">Цель: ${esc(data.goal)} кг*</span></div></div>
+      <div class="dayRing" aria-label="${coreDone} из ${coreCount} основных привычек"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="${radius}" fill="none" stroke="#e8e8e8" stroke-width="12"/><circle class="ringFg" cx="90" cy="90" r="${radius}" fill="none" stroke="#111111" stroke-width="12" stroke-linecap="round" stroke-dasharray="${circle}" stroke-dashoffset="${circle*(1-coreDone/coreCount)}"/></svg><div class="ringLabel"><strong>${coreDone}/${coreCount}</strong><small>главных дел</small></div></div></div>
       <div class="twoCols"><div class="stack"><section class="panel"><div class="panelHeader"><div><div class="eyebrow">ЕЖЕДНЕВНЫЕ ДЕЙСТВИЯ</div><h2 style="margin:7px 0 2px">Чек-лист</h2><p class="muted" id="dateCaption">${localFmt(d,{weekday:'long'})}</p></div><div class="daySwitch"><button class="miniBtn" data-action="prevDay" aria-label="Предыдущий день" ${d<=data.start?'disabled':''}>${icons.arrowL}</button><button class="miniBtn" data-action="nextDay" aria-label="Следующий день" ${d>=dateAdd(data.start,90)?'disabled':''}>${icons.arrowR}</button></div></div>
       ${habits.map((h,i)=>`${i===0||i===coreCount?`<div class="habitGroup">${h.group}</div>`:''}${taskMarkup(h.id,h.title,h.hint,isDone(d,h.id))}`).join('')}
       <div class="fineprint" style="margin-top:14px">Основной счётчик учитывает первые 6 пунктов. Работа и учёба отмечаются только в дни, когда запланированы.</div>
@@ -336,7 +433,7 @@
     $('#page-weeks').innerHTML=`<div class="secHead"><div class="eyebrow">ТВОЯ ДОРОЖНАЯ КАРТА</div><h1>13 недель.<br>13 шагов.</h1><p class="sub">Каждая неделя — конкретный измеримый результат. Отмечай только то, что действительно выполнил.</p></div><div class="weekSelector" id="weekSelector" aria-label="Выбор недели">${list}</div>
     <div class="weekHeader"><div><div class="eyebrow">${weekDates(w)}</div><h2 style="margin-top:7px">${w+1}. ${esc(week.name)}</h2></div><span class="badge">${weekCompleted(w)} из ${week.tasks.length} сделано</span></div>
     <div class="weekPanel"><section class="panel"><div class="eyebrow">ЧТО НУЖНО ЗАКРЫТЬ</div>${week.tasks.map(t=>`<div class="weekTask">${taskMarkup(t[0],t[1],'',!!data.milestones[`${w}:${t[0]}`],'week',w)}<small>${esc(t[2])}</small></div>`).join('')}<div class="barOuter" style="margin-top:19px"><div class="barInner" style="width:${Math.round(weekCompleted(w)/week.tasks.length*100)}%"></div></div><div class="muted" style="text-align:right;margin-top:7px">${Math.round(weekCompleted(w)/week.tasks.length*100)}% недели</div></section>
-    <div class="stack"><section class="panel" style="background:#e9f1db;border-color:#e2eacb"><div class="eyebrow">ЦЕЛЬ НЕДЕЛИ</div><h2 style="margin-top:9px">${esc(week.focus)}</h2><p class="muted" style="margin-top:14px">Срок: ${esc(weekDates(w))}</p><div style="border-top:1px solid #d4e0c4;margin-top:14px;padding-top:12px"><span class="tiny">Желаемый ориентир веса (не норматив)</span><div style="font-size:27px;font-weight:850;letter-spacing:-1px">${targetWeights[w].toLocaleString('ru-RU')} кг</div></div></section><section class="panel"><div class="eyebrow">ОТЧЁТ</div><h3 style="margin-top:9px">Итоги недели ${w+1}</h3><textarea class="noteArea" id="weekNote" placeholder="Что улучшилось? Что перенести на следующую неделю?">${esc(data.notes[`week${w}`]||'')}</textarea><p class="tiny">Сохраняется автоматически.</p></section><div class="notice">Вес фиксируется во вкладке «Сегодня» и отображается в «Прогрессе». Цель 65 кг — желаемый ориентир: не ускоряй похудение ценой мышц и восстановления.</div></div></div>`;
+    <div class="stack"><section class="panel" style="background:#fafafa;border-color:#e4e4e4"><div class="eyebrow">ЦЕЛЬ НЕДЕЛИ</div><h2 style="margin-top:9px">${esc(week.focus)}</h2><p class="muted" style="margin-top:14px">Срок: ${esc(weekDates(w))}</p><div style="border-top:1px solid #dedede;margin-top:14px;padding-top:12px"><span class="tiny">Желаемый ориентир веса (не норматив)</span><div style="font-size:27px;font-weight:850;letter-spacing:-1px">${targetWeights[w].toLocaleString('ru-RU')} кг</div></div></section><section class="panel"><div class="eyebrow">ОТЧЁТ</div><h3 style="margin-top:9px">Итоги недели ${w+1}</h3><textarea class="noteArea" id="weekNote" placeholder="Что улучшилось? Что перенести на следующую неделю?">${esc(data.notes[`week${w}`]||'')}</textarea><p class="tiny">Сохраняется автоматически.</p></section><div class="notice">Вес фиксируется во вкладке «Сегодня» и отображается в «Прогрессе». Цель 65 кг — желаемый ориентир: не ускоряй похудение ценой мышц и восстановления.</div></div></div>`;
   }
   function chartSVG(){
     const entries=Object.entries(data.weights).filter(([d,v])=>d>=data.start&&d<=dateAdd(data.start,90)&&Number.isFinite(Number(v))).sort((a,b)=>a[0].localeCompare(b[0]));
@@ -345,10 +442,10 @@
     const pts=arr.map(([d,v])=>({x:dateDiff(d,data.start),y:v})).filter((p,i,a)=>i===0||a[i-1].x!==p.x);
     const vals=pts.map(p=>p.y);const yMax=Math.ceil(Math.max(...vals,Number(data.initial),Number(data.goal))+1);const yMin=Math.floor(Math.min(...vals,Number(data.goal))-1);
     const X=x=>44+Math.min(90,Math.max(0,x))/90*605,Y=y=>24+(yMax-y)/(yMax-yMin)*206;
-    const lines=[0,.25,.5,.75,1].map(t=>{const y=yMax-t*(yMax-yMin);return `<line x1="44" y1="${Y(y)}" x2="649" y2="${Y(y)}" stroke="#e9eee5" stroke-width="1"/><text x="35" y="${Y(y)+4}" text-anchor="end">${y.toFixed(0)}</text>`;}).join('');
+    const lines=[0,.25,.5,.75,1].map(t=>{const y=yMax-t*(yMax-yMin);return `<line x1="44" y1="${Y(y)}" x2="649" y2="${Y(y)}" stroke="#ebebeb" stroke-width="1"/><text x="35" y="${Y(y)+4}" text-anchor="end">${y.toFixed(0)}</text>`;}).join('');
     const path=pts.map((p,i)=>`${i?'L':'M'}${X(p.x).toFixed(2)},${Y(p.y).toFixed(2)}`).join(' ');
     const goalY=Y(Number(data.goal));
-    return `<svg class="chart" viewBox="0 0 670 275" role="img" aria-label="Изменение веса: ${esc(pts.map(p=>p.y+' кг').join(', '))}">${lines}<line x1="44" y1="${goalY}" x2="649" y2="${goalY}" stroke="#b8c5ab" stroke-width="1.5" stroke-dasharray="5 5"/><text x="649" y="${goalY-7}" text-anchor="end" fill="#6a8651" style="font-weight:800">Желаемая цель ${esc(data.goal)} кг</text><path d="${path}" fill="none" stroke="#273b25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${i===pts.length-1?5:3}" fill="${i===pts.length-1?'#9cb964':'#273b25'}" stroke="#fff" stroke-width="1.4"/>`).join('')}${[0,4,8,12].map(i=>`<text x="${X(i*7)}" y="260" text-anchor="middle">${i===0?'СТАРТ':'Н'+(i+1)}</text>`).join('')}</svg>`;
+    return `<svg class="chart" viewBox="0 0 670 275" role="img" aria-label="Изменение веса: ${esc(pts.map(p=>p.y+' кг').join(', '))}">${lines}<line x1="44" y1="${goalY}" x2="649" y2="${goalY}" stroke="#999999" stroke-width="1.5" stroke-dasharray="5 5"/><text x="649" y="${goalY-7}" text-anchor="end" fill="#666666" style="font-weight:800">Желаемая цель ${esc(data.goal)} кг</text><path d="${path}" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${i===pts.length-1?5:3}" fill="${i===pts.length-1?'#111111':'#111111'}" stroke="#fff" stroke-width="1.4"/>`).join('')}${[0,4,8,12].map(i=>`<text x="${X(i*7)}" y="260" text-anchor="middle">${i===0?'СТАРТ':'Н'+(i+1)}</text>`).join('')}</svg>`;
   }
   function renderProgress(){
     const dates=Object.keys(data.weights).sort();const last=dates.length?Number(data.weights[dates.at(-1)]):null;
