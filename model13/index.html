@@ -1,276 +1,79 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Минималистичный персональный трекер: 13 недель подготовки к модельной карьере">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="MODEL 13">
-  <title>MODEL / 13 — Мой трекер</title>
-  <style>
-    :root { --bg:#f5f5f0; --paper:#fff; --ink:#1b2120; --soft:#69716b; --line:#e8eae4; --accent:#dfff85; --accentDark:#273b19; --faint:#f0f2ed; --red:#a04f41; --r:22px; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; padding-bottom:108px; }
-    button,input,textarea { font:inherit; }
-    button { cursor:pointer; }
-    button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid #678f2a;outline-offset:3px; }
-    .wrap { max-width:1020px; padding:24px 28px 40px; margin:auto; }
-    header { display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px; }
-    .brand {font-size:19px;letter-spacing:-.8px;font-weight:900;white-space:nowrap;}
-    .brand span {padding:2px 7px;background:var(--ink);color:white;border-radius:5px;margin-left:4px;font-size:12px;vertical-align:2px;letter-spacing:0;}
-    .headerRight {display:flex;gap:8px;align-items:center;color:var(--soft);font-size:12px;font-weight:700;}
-    .badge {display:inline-flex;align-items:center;gap:5px;border:1px solid #d9dfcc;border-radius:99px;padding:6px 11px;background:#edf5db;color:#40552e;font-weight:750;font-size:12px;}
-    .circle {width:7px;height:7px;background:#619a2b;border-radius:100%;}
-    .desktopNav { display:flex;gap:5px;background:#e9ebe4;padding:5px;border-radius:15px; }
-    .tabBtn { border:0;background:transparent;border-radius:11px;padding:10px 17px;font-size:13px;color:#636b65;font-weight:750;display:flex;align-items:center;gap:7px; }
-    .tabBtn.on { background:#fff;color:var(--ink);box-shadow:0 2px 7px #171e1a0d; }
-    .tabBtn svg,.navitem svg { width:18px;height:18px; }
-    .pages>[hidden] { display:none!important; }
-    h1 {font-size:clamp(32px,5vw,57px);font-weight:860;letter-spacing:-2.5px;line-height:1.07;margin:8px 0 11px;}
-    h2 {font-size:23px;letter-spacing:-.9px;line-height:1.2;margin:0 0 8px;}
-    h3 {font-size:17px;letter-spacing:-.4px;margin:0;}
-    .eyebrow {font-size:11px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase;color:var(--soft);}
-    .sub {color:var(--soft);margin:0;line-height:1.6;}
-    .hero { display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:20px;padding:28px 30px; border-radius:var(--r);background:var(--ink);color:white;position:relative;overflow:hidden; }
-    .hero .eyebrow {color:#bbcab1;}
-    .hero h1 {margin:11px 0;}
-    .hero .sub{color:#c2c9c3;font-size:14px;max-width:400px;}
-    .heroSmall {display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
-    .darkPill {border:1px solid #516158;background:#354239;color:#d9e9d1;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:760;}
-    .dayRing {position:relative;display:grid;place-items:center;width:180px;height:180px;margin:auto;}
-    .dayRing svg {position:absolute;inset:0;transform:rotate(-90deg);}
-    .dayRing .ringFg {transition:stroke-dashoffset .35s ease;}
-    .ringLabel {text-align:center;z-index:1;}
-    .ringLabel strong{display:block;font-size:40px;letter-spacing:-2px;line-height:1;}
-    .ringLabel small{font-size:12px;color:#c7d0c7;font-weight:750;}
-    .twoCols { display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.85fr);gap:17px;align-items:start;margin-top:17px; }
-    .stack {display:grid;gap:17px;}
-    .panel {background:#fff;border:1px solid #e9ebe4;border-radius:var(--r);padding:24px;box-shadow:0 2px 10px #20292305;}
-    .panelHeader {display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:16px;}
-    .muted {color:var(--soft);font-size:13px;}
-    .tiny {font-size:11px;color:var(--soft);}
-    .habitGroup {font-size:11px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase;color:#7c857a;margin:21px 0 8px;}
-    .habitGroup:first-of-type {margin-top:0;}
-    .taskRow {display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:60px;}
-    .taskRow:last-child {border-bottom:0;}
-    .taskRow input[type=checkbox] {position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;}
-    .check {width:26px;height:26px;flex:none;border:2px solid #d6ddd3;border-radius:9px;display:grid;place-items:center;transition:.15s;}
-    .check svg {display:none;width:17px;height:17px;}
-    .taskRow input:checked+.check {background:var(--ink);border-color:var(--ink);color:var(--accent);}
-    .taskRow input:checked+.check svg{display:block;}
-    .taskRow:has(input:focus-visible) .check {outline:3px solid #86ad48;outline-offset:3px;}
-    .taskName {display:block;font-weight:800;font-size:14px;}
-    .taskHint {display:block;color:#8b928e;font-size:12px;margin-top:2px;}
-    .taskRow input:checked~.taskText .taskName{color:#7c8880;text-decoration:line-through;text-decoration-color:#a9b2a9;}
-    .taskText {flex:1;min-width:0;}
-    .rowTop {display:flex;justify-content:space-between;gap:10px;align-items:center;}
-    .daySwitch {display:flex;align-items:center;gap:3px;background:#f3f5ef;padding:4px;border-radius:12px;white-space:nowrap;}
-    .miniBtn {border:0;background:transparent;border-radius:9px;padding:7px 9px;display:flex;align-items:center;justify-content:center;color:#4d5b4c;}
-    .miniBtn:disabled{opacity:.25;cursor:default;}
-    .miniBtn:not(:disabled):hover {background:#e0e7d7;}
-    .miniBtn svg{width:16px;height:16px;}
-    .trainCounter {display:flex;gap:9px;margin:15px 0;}
-    .trainDot {flex:1;border:1px dashed #c3d1b4;border-radius:12px;height:48px;display:grid;place-items:center;color:#8c9b88;background:#f7f9f5;font-size:19px;font-weight:900;}
-    .trainDot.done{background:var(--accent);border:1px solid var(--accent);color:var(--accentDark);}
-    .primaryBtn {background:var(--ink);color:white;border:0;padding:13px 17px;border-radius:12px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;}
-    .primaryBtn:hover {background:#3a4640;}
-    .primaryBtn:disabled{opacity:.4;cursor:default;}
-    .softBtn{padding:11px 14px;background:#f1f4ec;border:1px solid #e2e9dd;border-radius:11px;font-size:12px;font-weight:800;color:#41533e;}
-    .softBtn:hover {background:#e9f0df;}
-    .plainBtn {border:0;background:none;padding:4px;color:#657466;font-size:12px;text-decoration:underline;}
-    .btnLine {display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
-    .weightForm {display:flex;gap:9px;align-items:center;margin:15px 0 7px;}
-    .weightInput {min-width:0;flex:1;font-size:26px;font-weight:850;letter-spacing:-.8px;border:1px solid #dfe3da;border-radius:12px;padding:8px 12px;height:55px;max-width:190px;color:var(--ink);background:white;}
-    .kgLabel {font-size:14px;color:#738174;margin-left:-49px;margin-right:14px;pointer-events:none;}
-    .weightForm .primaryBtn {height:55px;}
-    .weightInput::-webkit-inner-spin-button {display:none;}
-    .weekChip {font-size:11px;color:#496235;background:#eff7e4;padding:5px 9px;border-radius:8px;font-weight:800;}
-    .milestone {padding:15px;border-radius:14px;background:#f5f7ef;border:1px solid #e7efdc;margin:14px 0;}
-    .milestone strong{font-size:14px;display:block;line-height:1.4;}
-    .barOuter {height:7px;background:#ebeee5;overflow:hidden;border-radius:50px;margin:11px 0 5px;}
-    .barInner {height:100%;background:#91ae4b;width:0%;border-radius:50px;transition:width .25s;}
-    .weightInfo {display:flex;align-items:center;gap:6px;margin:12px 0 0;flex-wrap:wrap;}
-    .numBig {font-size:38px;font-weight:880;letter-spacing:-1.8px;line-height:1.1;}
-    .secHead {margin-bottom:20px;}
-    .weekHeader {display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:20px 0 14px;}
-    .weekSelector {display:flex;gap:9px;overflow-x:auto;padding:3px 0 9px;scrollbar-width:thin;}
-    .weekBtn {border:1px solid #e2e5dc;background:#fff;color:#596459;border-radius:12px;padding:12px 8px;min-width:67px;font-size:12px;font-weight:800;display:flex;flex-direction:column;gap:6px;align-items:center;flex-shrink:0;}
-    .weekBtn b {font-size:18px;color:var(--ink);}
-    .weekBtn.selected {background:var(--ink);border-color:var(--ink);color:#c1d4b5;}
-    .weekBtn.selected b{color:white;}
-    .weekBtn.complete:not(.selected){border-color:#bdd5ad;background:#eaf5dc;}
-    .weekPanel {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:17px;align-items:start;}
-    .weekTask {padding:15px 0;border-bottom:1px solid var(--line);}
-    .weekTask:last-child{border-bottom:0;}
-    .weekTask .taskRow {padding:0;border:0;min-height:auto;}
-    .weekTask small {display:block;font-size:12px;color:#7c857e;margin:5px 0 0 38px;line-height:1.55;}
-    .noteArea {width:100%;height:124px;resize:vertical;border-radius:13px;border:1px solid #dde3d8;background:#fafcf8;padding:13px;color:var(--ink);font-size:13px;line-height:1.65;margin-top:10px;}
-    .progressTop {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:17px;}
-    .stat {background:#fff;border-radius:18px;border:1px solid #e8eae4;padding:19px;min-width:0;}
-    .stat strong {display:block;font-size:clamp(24px,3.5vw,38px);letter-spacing:-1.4px;line-height:1.25;margin:7px 0 1px;}
-    .stat small {font-size:12px;color:#778078;}
-    .chart {width:100%;height:auto;display:block;overflow:visible;}
-    .chart text {font-size:11px;fill:#849085;font-family:inherit;}
-    .notice {border-radius:14px;background:#f3f6ed;border:1px solid #e4eadc;padding:13px 15px;color:#65715e;font-size:12px;line-height:1.55;}
-    .history {display:grid;gap:0;}
-    .historyRow {display:flex;gap:15px;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;}
-    .historyRow:last-child{border-bottom:0;}
-    .historyRow b{font-weight:800;}
-    .fineprint{font-size:12px;color:#7a8278;line-height:1.6;}
-    .settingRow {display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);}
-    .settingRow:last-child{border-bottom:0;}
-    .simpleInput {border:1px solid #dde2d6;border-radius:10px;background:white;padding:10px;color:var(--ink);max-width:175px;min-width:0;}
-    .warn{color:var(--red);font-size:12px;}
-    .mobileNav {display:none;}
-    .toast {position:fixed;left:50%;bottom:106px;transform:translateX(-50%) translateY(16px);color:white;background:#1d2820;border-radius:11px;padding:11px 17px;box-shadow:0 8px 22px #0002;font-weight:750;font-size:12px;opacity:0;pointer-events:none;transition:.23s;z-index:30;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-    .footer {margin:22px 0 0;text-align:center;color:#929b91;font-size:11px;}
-    @media(max-width:790px) { .hero {grid-template-columns:1fr auto;}.dayRing {width:145px;height:145px;}.dayRing svg{width:145px;height:145px;}.twoCols,.weekPanel {grid-template-columns:1fr;}.progressTop {gap:10px;} }
-    @media(max-width:580px) {
-      body {padding-bottom:115px;}
-      .wrap {padding:18px 15px 25px;}
-      header {margin-bottom:17px;}
-      .headerRight {font-size:11px;}.desktopNav {display:none;}
-      .hero {grid-template-columns:1fr 96px;align-items:center;padding:22px 19px;gap:6px;border-radius:19px;min-height:166px;}
-      .hero h1{font-size:35px;letter-spacing:-1.5px;margin:6px 0 8px;}
-      .hero .sub{font-size:12px;}
-      .heroSmall{margin-top:13px;}.darkPill{padding:5px 8px;font-size:11px;}
-      .dayRing {width:95px;height:95px;}.dayRing svg{width:95px;height:95px;}.ringLabel strong{font-size:26px;}.ringLabel small{font-size:9px;}
-      .panel{padding:20px;border-radius:19px;}
-      .twoCols,.stack {gap:12px;}.twoCols{margin-top:12px;}
-      h1{font-size:32px;letter-spacing:-1.5px;}h2{font-size:20px;}
-      .progressTop{grid-template-columns:1fr 1fr;gap:9px;}.stat {padding:15px;}.stat:last-child{grid-column:span 2;}
-      .secHead {margin:10px 0 17px;}
-      .mobileNav {display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;z-index:20;padding:9px 13px calc(9px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(20px);border-top:1px solid #e7ebe4;box-shadow:0 -4px 22px #20272308;}
-      .navitem {display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:transparent;padding:8px 0 6px;color:#7d887d;font-size:10px;font-weight:800;border-radius:13px;}
-      .navitem.on{background:#eaf3d7;color:#263b1a;}
-      .daySwitch {padding:2px;}.miniBtn{padding:6px;}
-      .toast{bottom:100px;}
-    }
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
-  
-
-    /* MODEL 13 · clean black-and-white interface */
-    :root { --bg:#fff; --paper:#fff; --ink:#111; --soft:#686868; --line:#e4e4e4; --accent:#111; --accentDark:#111; --faint:#fafafa; --red:#333; --r:10px; }
-    html,body { background:#fff;color:#111; }
-    body { font-size:14px;line-height:1.5; padding-bottom:100px; }
-    button,input,textarea { accent-color:#111; }
-    button:focus-visible,input:focus-visible,textarea:focus-visible { outline:2px solid #111;outline-offset:2px; }
-    .wrap { max-width:940px;padding:20px 20px 28px; }
-    header { margin-bottom:22px; }
-    .brand { font-size:20px;letter-spacing:-.3px;font-weight:800; }
-    .brand span { background:#111;color:#fff;border-radius:3px; }
-    .headerRight { font-size:12px;color:#777; }
-    .circle { background:#111; }
-    .desktopNav { border:1px solid #ededed;background:#f7f7f7;border-radius:9px; }
-    .tabBtn { color:#666;font-weight:650;border-radius:6px; }
-    .tabBtn.on { background:#fff;color:#111;box-shadow:none; }
-    h1 { font-size:clamp(29px,4.2vw,40px);letter-spacing:-1.2px;font-weight:800; }
-    h2 { font-size:20px;letter-spacing:-.5px; }
-    h3 { font-size:16px;letter-spacing:-.25px; }
-    .eyebrow,.habitGroup { font-size:11px;letter-spacing:1px;font-weight:750;color:#777; }
-    .sub,.hero .sub,.hero .eyebrow,.muted,.tiny,.taskHint { color:#777; }
-    .hero,.panel,.stat { background:#fff;color:#111;border:1px solid #e1e1e1;border-radius:10px;box-shadow:none; }
-    .hero { display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:center;gap:14px;padding:20px; }
-    .hero h1 { margin:6px 0 4px; }
-    .heroSmall { margin-top:12px;gap:7px; }
-    .darkPill,.badge,.weekChip { background:#f8f8f8;color:#444;border:1px solid #e7e7e7;border-radius:6px;font-weight:650;padding:6px 9px; }
-    .dayRing { width:86px;height:86px; }
-    .dayRing svg { width:86px;height:86px; }
-    .ringLabel strong { font-size:23px;letter-spacing:-.7px;font-weight:780; }
-    .ringLabel small { color:#777;font-size:9px;font-weight:600; }
-    .twoCols,.weekPanel { gap:14px; }
-    .twoCols { grid-template-columns:minmax(0,1.25fr) minmax(270px,.8fr);margin-top:14px; }
-    .stack { gap:14px; }
-    .panel { padding:19px; }
-    .panelHeader { margin-bottom:12px; }
-    .taskRow { padding:10px 0;min-height:50px;border-bottom:1px solid #ededed; }
-    .taskName { font-size:14px;font-weight:690; }
-    .check { width:22px;height:22px;border-radius:5px;border:1.5px solid #bbb; }
-    .check svg { width:14px;height:14px; }
-    .taskRow input:checked+.check { background:#111;color:#fff;border-color:#111; }
-    .taskRow input:checked~.taskText .taskName { color:#777;text-decoration-color:#888; }
-    .taskRow:has(input:focus-visible) .check { outline:2px solid #111;outline-offset:2px; }
-    .habitGroup { margin:17px 0 6px; }
-    .daySwitch { background:#f6f6f6;border-radius:7px; }
-    .miniBtn { border-radius:5px;color:#444; }
-    .miniBtn:not(:disabled):hover { background:#eaeaea; }
-    .trainDot { border:1px dashed #d4d4d4;background:#fafafa;color:#aaa;border-radius:8px; }
-    .trainDot.done { background:#111;border:1px solid #111;color:#fff; }
-    .primaryBtn { background:#111;color:#fff;border:1px solid #111;padding:11px 14px;border-radius:7px;font-size:13px;font-weight:650; }
-    .primaryBtn:hover { background:#333; }
-    .softBtn { background:#fff;color:#111;border:1px solid #dedede;border-radius:7px;font-size:13px;font-weight:650;padding:10px 13px; }
-    .softBtn:hover { background:#fafafa; }
-    .plainBtn { color:#555; }
-    .weightInput,.noteArea,.simpleInput { background:#fff;color:#111;border:1px solid #d8d8d8;border-radius:7px; }
-    .kgLabel { color:#777; }
-    .milestone { border-radius:8px;background:#fafafa;border:1px solid #e9e9e9; }
-    .barOuter { background:#eaeaea;border-radius:4px; }
-    .barInner { background:#111;border-radius:4px; }
-    .weekBtn { background:#fff;border:1px solid #dedede;border-radius:7px;color:#777; }
-    .weekBtn b { color:#111; }
-    .weekBtn.selected { background:#111;color:#fff;border-color:#111; }
-    .weekBtn.selected b { color:#fff; }
-    .weekBtn.complete:not(.selected) { border-color:#999;background:#f4f4f4;color:#111; }
-    .weekTask { border-bottom:1px solid #eee; }
-    .weekTask small { color:#777; }
-    .stat { padding:17px; }
-    .stat small,.chart text { color:#777;fill:#777; }
-    .notice { background:#fafafa;color:#666;border:1px solid #e6e6e6;border-radius:8px; }
-    .fineprint { color:#777; }
-    .footer { color:#999;margin-top:18px; }
-    .toast { background:#111;color:#fff;box-shadow:none;border-radius:7px; }
-    @media(max-width:790px) {
-      .twoCols,.weekPanel { grid-template-columns:1fr; }
-      .hero { grid-template-columns:minmax(0,1fr) 88px; }
-      .dayRing,.dayRing svg { width:86px;height:86px; }
-    }
-    @media(max-width:580px) {
-      body { padding-bottom:95px; }
-      .wrap { padding:16px 13px 26px; }
-      header { margin-bottom:15px; }
-      .headerRight { font-size:10px; }
-      .hero { min-height:0;grid-template-columns:minmax(0,1fr) 76px;padding:16px;gap:8px;border-radius:10px; }
-      .hero h1 { font-size:31px;letter-spacing:-1.1px; }
-      .hero .sub { font-size:12px; }
-      .dayRing,.dayRing svg { width:76px;height:76px; }
-      .ringLabel strong { font-size:21px; }
-      .ringLabel small { font-size:8px; }
-      .darkPill { padding:5px 7px;font-size:10px; }
-      .panel { padding:15px;border-radius:10px; }
-      .twoCols,.stack { gap:11px; }
-      .progressTop { gap:9px; }
-      .stat { padding:13px; }
-      .mobileNav { background:#fff;border-top:1px solid #ddd;box-shadow:none;padding:7px 12px calc(7px + env(safe-area-inset-bottom)); }
-      .navitem { font-size:10px;color:#777;border-radius:7px; }
-      .navitem.on { background:#f2f2f2;color:#111; }
-    }
-  </style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <div class="brand">MODEL<span>13</span></div>
-    <nav class="desktopNav" aria-label="Основная навигация" id="desktopNav"></nav>
-    <div class="headerRight"><span class="circle"></span><span id="headerCaption">91 день для себя</span></div>
-  </header>
-  <main class="pages">
-    <section id="page-today"></section>
-    <section id="page-weeks" hidden></section>
-    <section id="page-progress" hidden></section>
-  </main>
-  <p class="footer">MODEL / 13 · Данные хранятся только на этом устройстве. Делай резервные копии.</p>
-</div>
-<nav class="mobileNav" aria-label="Навигация" id="mobileNav"></nav>
-<div role="status" aria-live="polite" class="toast" id="toast"></div>
-<input id="importFile" type="file" accept=".json,application/json" hidden>
-<script>
-(() => {
-  'use strict';
-  const KEY = 'model13-v1';
-  const defaultData = () => ({version:1,start:'2026-10-05',initial:75,goal:65,habits:{},workouts:{},milestones:{},weights:{},notes:{}});
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MODEL 13"><title>MODEL 13 — Мой трекер</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#111;background:#fff;font-size:16px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111}
+main{width:100%;max-width:560px;margin:0 auto;padding:24px 20px 68px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:14px}
+.logo{font-size:16px;font-weight:800;letter-spacing:.01em}
+.small{font-size:13px;color:#666}
+h1{font-size:38px;letter-spacing:-1.7px;margin:23px 0 2px;line-height:1.2}
+h2{font-size:20px;letter-spacing:-.45px;margin:0;font-weight:750}
+p{margin:7px 0 0;line-height:1.4}
+.topstats{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:6px 0 12px}
+.progress{height:5px;background:#eee;overflow:hidden}
+.fill{height:100%;width:0;background:#111;transition:width .18s}
+.section{margin-top:34px}
+.sectiontitle{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.datebar strong{font-size:14px;font-weight:650}
+button{font:inherit;cursor:pointer;background:#fff;color:#111;border:1px solid #d5d5d5;border-radius:6px;padding:8px 12px}
+button:disabled{opacity:.25;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #111;outline-offset:2px}
+.chevron{min-width:39px;font-size:21px;line-height:1;padding:7px}
+.group{color:#777;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 5px}
+.task{display:flex;align-items:center;gap:12px;min-height:49px;border-bottom:1px solid #eee;padding:10px 1px;cursor:pointer;line-height:1.25}
+.task input{width:22px;height:22px;flex:0 0 auto;accent-color:#111;margin:0}
+.task span{font-size:15px}
+.task:has(input:checked) span{text-decoration:line-through;color:#888}
+.weekhead{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px}
+.weekpick{display:flex;align-items:center;gap:5px}
+.weekpick select{max-width:114px;background:#fff;color:#111;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:13px;padding:7px 5px}
+.weeksubtitle{font-size:14px;color:#666;margin-bottom:13px}
+.weekitem{align-items:start}
+.weekitem input{margin-top:1px}
+.weekitem small{display:block;color:#777;font-size:12px;line-height:1.35;margin-top:3px}
+.weekitem:has(input:checked) small{text-decoration:none}
+.inlinebar{margin-top:13px}
+.line{border:0;border-top:1px solid #e6e6e6;margin:33px 0 0}
+details{margin-top:20px;color:#555;font-size:13px}
+summary{cursor:pointer;font-size:13px}
+.utility{padding:12px 0 3px}
+.fieldrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0 17px}
+input[type=number],input[type=date]{background:#fff;color:#111;border:1px solid #d5d5d5;border-radius:6px;font:inherit;padding:8px;max-width:160px}
+.sbtn{font-size:13px;padding:9px 10px}
+.note{font-size:12px;color:#777;line-height:1.5;margin-top:9px}
+.counter{color:#666;font-size:13px;white-space:nowrap}
+#toast{display:none;position:fixed;bottom:19px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border-radius:6px;padding:10px 13px;white-space:nowrap;font-size:13px}
+#toast.show{display:block}
+@media(max-width:420px){main{padding:18px 16px 55px}h1{font-size:36px}.task{min-height:47px}}
+</style></head>
+<body><main>
+<header><div class="logo">MODEL 13</div><span class="small" id="finished"></span></header>
+<h1 id="dayNumber">День 1 / 91</h1>
+<div class="topstats small"><span id="countdown">Неделя 1 / 13</span><span>13 недель</span></div>
+<div class="progress"><div class="fill" id="elapsed"></div></div>
+<section class="section" style="margin-top:29px">
+<div class="sectiontitle"><h2>Сегодня</h2><span class="counter" id="dayCount">0 / 7</span></div>
+<div class="datebar"><button id="prevDay" class="chevron" aria-label="Предыдущий день">‹</button><strong id="date"></strong><button id="nextDay" class="chevron" aria-label="Следующий день">›</button></div>
+<div class="group">Каждый день</div><div id="dailyList"></div>
+<div class="group">По расписанию</div><div id="optionalList"></div>
+<div class="note" id="trainCount"></div>
+<div class="progress inlinebar"><div class="fill" id="dailyBar"></div></div>
+</section>
+<section class="section" id="week">
+<div class="weekhead"><h2>Цели на неделю</h2><div class="weekpick"><select id="weekSelect" aria-label="Выбрать неделю"><option value="1">Неделя 1</option><option value="2">Неделя 2</option><option value="3">Неделя 3</option><option value="4">Неделя 4</option><option value="5">Неделя 5</option><option value="6">Неделя 6</option><option value="7">Неделя 7</option><option value="8">Неделя 8</option><option value="9">Неделя 9</option><option value="10">Неделя 10</option><option value="11">Неделя 11</option><option value="12">Неделя 12</option><option value="13">Неделя 13</option></select></div></div>
+<p style="font-weight:700;font-size:16px" id="weekName"></p><p class="weeksubtitle" id="weekFocus"></p>
+<div id="weekList"></div><div class="sectiontitle small" style="margin-top:13px;margin-bottom:8px"><span>Прогресс недели</span><span id="weekCount"></span></div><div class="progress"><div class="fill" id="weekProgress"></div></div>
+</section>
+<hr class="line">
+<details><summary id="lastWeight">Записать вес (необязательно)</summary><div class="utility"><form id="weightForm" class="fieldrow"><input id="weight" type="number" inputmode="decimal" step="0.1" min="40" max="180" placeholder="кг" aria-label="Вес в килограммах"><button type="submit" class="sbtn">Сохранить</button></form><div class="note">Оценивай среднюю динамику за неделю. Вес не должен снижаться ценой здоровья и сохранения мышц.</div></div></details>
+<details><summary>Настройки и резервная копия</summary><div class="utility"><label class="small" for="startDate">Дата начала</label><div class="fieldrow"><input type="date" id="startDate"><button type="button" class="sbtn" id="saveStart">Сохранить</button></div><div class="fieldrow"><button type="button" id="export" class="sbtn">Скачать копию</button><label class="sbtn" style="border:1px solid #ddd;border-radius:6px;cursor:pointer">Восстановить<input type="file" id="import" accept=".json,application/json" style="display:none"></label></div><div class="note">Отметки хранятся только в этом браузере. Скачивай копию периодически.</div></div></details>
+</main><div role="status" aria-live="polite" id="toast"></div><script>
+(function(){
+'use strict';
+const KEY='model13-v1';
+const defaults=()=>({version:1,start:'2026-10-05',initial:75,goal:65,habits:{},workouts:{},milestones:{},weights:{},notes:{}});
   const weeks = [
     {name:'Точка старта',focus:'Построить систему и зафиксировать исходные параметры.',tasks:[
       ['measure','Снять исходные параметры','Вес, талия, фотографии лица и фигуры в одинаковом освещении'],
@@ -355,8 +158,7 @@
       ['next','Составить план на следующие 3 месяца','Заявки, развитие позирования и поддержание формы']
     ]}
   ];
-  // Желаемая траектория из личного плана. Не используется для оценки успешности.
-  const targetWeights = [74.2,73.5,72.7,72,71.2,70.4,69.6,68.9,68.1,67.3,66.5,65.8,65];
+
   const habits = [
     {id:'food',group:'MAIN · ВНЕШНОСТЬ',title:'Питание',hint:'Регулярно, полноценно, без голодания'},
     {id:'sleep',group:'MAIN · ВНЕШНОСТЬ',title:'Сон',hint:'7–9 часов, режим 23:00–00:00'},
@@ -368,140 +170,72 @@
     {id:'motion',group:'FINANCE · ДЕЛА ПО ПЛАНУ',title:'Моушен-дизайн',hint:'20–30 минут практики'},
     {id:'study',group:'FINANCE · ДЕЛА ПО ПЛАНУ',title:'Учёба',hint:'Если занятия или задания по расписанию'}
   ];
-  const coreCount = 6;
-  const icons = {
-    today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg>',
-    weeks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6 2 2 5-5M8 13l2 2 5-5M8 20l2 2 5-5" transform="translate(0 -1)"/><path d="M17 7h4M17 14h4M17 21h4"/></svg>',
-    progress:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V12M9 20V4M15 20v-8M21 20V8"/></svg>',
-    arrowL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>',
-    arrowR:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>',
-    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>'
-  };
-  const $ = sel => document.querySelector(sel);
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function load(){
-    try {const raw=JSON.parse(localStorage.getItem(KEY));if(raw && raw.version===1) return Object.assign(defaultData(),raw);}
-    catch(e){} return defaultData();
-  }
-  let data=load();
-  let page='today';
-  let manualDate=null;
-  let weekChoice=null;
-  let toastTimer;
-  const dateUTC = s => new Date(`${s}T12:00:00Z`);
-  function dateAdd(s,n){const d=dateUTC(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
-  function dateDiff(a,b){return Math.round((dateUTC(a)-dateUTC(b))/86400000);}
-  function currentDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-  function bounded(v,min,max){return Math.max(min,Math.min(max,v));}
-  function todayDate(){let d=manualDate||currentDate();const end=dateAdd(data.start,90);if(d<data.start)d=data.start;if(d>end)d=end;return d;}
-  function currentWeek(){return bounded(Math.floor(dateDiff(currentDate(),data.start)/7),0,12);}
-  function selectedWeek(){return weekChoice===null?currentWeek():weekChoice;}
-  function localFmt(s,opt={}){return new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',...opt,timeZone:'UTC'}).format(dateUTC(s));}
-  function weekDates(i){return `${localFmt(dateAdd(data.start,i*7),{month:'short'})} — ${localFmt(dateAdd(data.start,i*7+6),{month:'short'})}`;}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true;}catch(e){toast('Не удалось сохранить. Сделай резервную копию.');return false;}}
-  function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
-  function isDone(d,id){return !!(data.habits[d]&&data.habits[d][id]);}
-  function taskMarkup(id,title,hint,checked,type='daily',week=null){return `<label class="taskRow"><input type="checkbox" data-kind="${type}" data-id="${esc(id)}" ${week!==null?`data-week="${week}"`:''} ${checked?'checked':''}><span aria-hidden="true" class="check">${icons.check}</span><span class="taskText"><span class="taskName">${esc(title)}</span>${hint?`<span class="taskHint">${esc(hint)}</span>`:''}</span></label>`;}
-  function weekCompleted(w){return weeks[w].tasks.filter(t=>!!data.milestones[`${w}:${t[0]}`]).length;}
-  function workoutDays(w){return Object.keys(data.workouts).filter(d=>data.workouts[d]&& Math.floor(dateDiff(d,data.start)/7)===w).sort();}
-  function thisDayIndex(){return bounded(dateDiff(todayDate(),data.start),0,90);}
-  function nav(){for(const el of [$('#desktopNav'),$('#mobileNav')]){
-    const mob=el.id==='mobileNav';el.innerHTML=[['today','Сегодня'],['weeks','13 недель'],['progress','Прогресс']].map(([id,title])=>`<button type="button" class="${mob?'navitem':'tabBtn'} ${page===id?'on':''}" data-nav="${id}" aria-current="${page===id?'page':'false'}">${icons[id]}<span>${title}</span></button>`).join('');
-  }}
-  function renderToday(){
-    const d=todayDate(),w=bounded(Math.floor(dateDiff(d,data.start)/7),0,12),num=1+dateDiff(d,data.start);
-    const coreDone=habits.slice(0,coreCount).filter(h=>isDone(d,h.id)).length;
-    const allDone=habits.filter(h=>isDone(d,h.id)).length;
-    const radius=70,circle=2*Math.PI*radius,week=weeks[w];
-    const days=workoutDays(w);const iToday=days.includes(d);
-    $('#page-today').innerHTML=`
-      <div class="hero"><div><div class="eyebrow">ТВОЙ ПУТЬ К МОДЕЛЬНОЙ КАРЬЕРЕ</div><h1>День ${num} <span style="color:#777777;font-size:.62em;font-weight:650;letter-spacing:-1px">/ 91</span></h1><p class="sub">Без гонки за идеалом. Только конкретные действия и прогресс.</p><div class="heroSmall"><span class="darkPill">Неделя ${w+1} из 13</span><span class="darkPill">Цель: ${esc(data.goal)} кг*</span></div></div>
-      <div class="dayRing" aria-label="${coreDone} из ${coreCount} основных привычек"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="${radius}" fill="none" stroke="#e8e8e8" stroke-width="12"/><circle class="ringFg" cx="90" cy="90" r="${radius}" fill="none" stroke="#111111" stroke-width="12" stroke-linecap="round" stroke-dasharray="${circle}" stroke-dashoffset="${circle*(1-coreDone/coreCount)}"/></svg><div class="ringLabel"><strong>${coreDone}/${coreCount}</strong><small>главных дел</small></div></div></div>
-      <div class="twoCols"><div class="stack"><section class="panel"><div class="panelHeader"><div><div class="eyebrow">ЕЖЕДНЕВНЫЕ ДЕЙСТВИЯ</div><h2 style="margin:7px 0 2px">Чек-лист</h2><p class="muted" id="dateCaption">${localFmt(d,{weekday:'long'})}</p></div><div class="daySwitch"><button class="miniBtn" data-action="prevDay" aria-label="Предыдущий день" ${d<=data.start?'disabled':''}>${icons.arrowL}</button><button class="miniBtn" data-action="nextDay" aria-label="Следующий день" ${d>=dateAdd(data.start,90)?'disabled':''}>${icons.arrowR}</button></div></div>
-      ${habits.map((h,i)=>`${i===0||i===coreCount?`<div class="habitGroup">${h.group}</div>`:''}${taskMarkup(h.id,h.title,h.hint,isDone(d,h.id))}`).join('')}
-      <div class="fineprint" style="margin-top:14px">Основной счётчик учитывает первые 6 пунктов. Работа и учёба отмечаются только в дни, когда запланированы.</div>
-      <div class="fineprint" style="margin-top:7px">Всего отмечено сегодня: ${allDone} из ${habits.length}</div>
-      </section></div>
-      <div class="stack"><section class="panel"><div class="rowTop"><div class="eyebrow">ФОКУС НЕДЕЛИ</div><span class="weekChip">НЕДЕЛЯ ${w+1}</span></div><h2 style="margin:10px 0 4px">${esc(week.name)}</h2><p class="sub">${esc(week.focus)}</p><div class="milestone"><div class="muted">Главная задача</div><strong style="margin-top:5px">${esc(week.tasks[0][1])}</strong></div><div class="rowTop"><span class="muted">Готовность</span><b style="font-size:12px">${weekCompleted(w)}/${week.tasks.length}</b></div><div class="barOuter"><div class="barInner" style="width:${Math.round(weekCompleted(w)/week.tasks.length*100)}%"></div></div><button type="button" class="softBtn" style="margin-top:13px;width:100%" data-nav="weeks" data-week="${w}">Открыть план недели →</button></section>
-      <section class="panel"><div class="eyebrow">АКТИВНОСТЬ</div><h2 style="margin-top:7px">Тренировки</h2><p class="muted">Ориентир: 3 в неделю, если разрешил врач.</p><div class="trainCounter">${Array.from({length:3},(_,i)=>`<div class="trainDot ${i<days.length?'done':''}">${i<days.length?icons.check:'0'+(i+1)}</div>`).join('')}</div><div class="btnLine"><button class="primaryBtn" data-action="workout" ${iToday?'disabled':''}>${iToday?'Сегодня записана ✓':'+ Записать тренировку'}</button>${iToday?'<button class="plainBtn" data-action="undoWorkout">Отменить</button>':''}</div><p class="tiny" style="margin-top:10px">В дни отдыха ничего отмечать не нужно.</p></section>
-      <section class="panel"><div class="eyebrow">ВЕС</div><h2 style="margin-top:7px">Записать вес</h2><p class="muted">Необязательно ежедневно. Сравнивай средний вес за неделю.</p><form id="weightForm" class="weightForm"><input class="weightInput" id="todayWeight" type="number" step="0.1" inputmode="decimal" min="40" max="180" placeholder="${esc(data.initial)}" value="${data.weights[d]??''}" aria-label="Вес в килограммах"><span class="kgLabel">кг</span><button type="submit" class="primaryBtn">Сохранить</button></form><span class="tiny">Дата: ${localFmt(d)}. Желаемая цель ${esc(data.goal)} кг — не обязательный норматив.</span></section>
-      <section class="panel"><div class="eyebrow">КРАТКАЯ ЗАМЕТКА</div><textarea class="noteArea" id="dayNote" placeholder="Что получилось сегодня? Необязательно.">${esc(data.notes[d]||'')}</textarea><span class="tiny">Заметка сохраняется автоматически.</span></section>
-      </div></div>`;
-  }
-  function renderWeeks(){const w=selectedWeek(),week=weeks[w];
-    const list=weeks.map((v,i)=>`<button class="weekBtn ${w===i?'selected':''} ${weekCompleted(i)===v.tasks.length?'complete':''}" data-weekselect="${i}"><span>НЕДЕЛЯ</span><b>${i+1}</b><span>${weekCompleted(i)}/${v.tasks.length} ✓</span></button>`).join('');
-    $('#page-weeks').innerHTML=`<div class="secHead"><div class="eyebrow">ТВОЯ ДОРОЖНАЯ КАРТА</div><h1>13 недель.<br>13 шагов.</h1><p class="sub">Каждая неделя — конкретный измеримый результат. Отмечай только то, что действительно выполнил.</p></div><div class="weekSelector" id="weekSelector" aria-label="Выбор недели">${list}</div>
-    <div class="weekHeader"><div><div class="eyebrow">${weekDates(w)}</div><h2 style="margin-top:7px">${w+1}. ${esc(week.name)}</h2></div><span class="badge">${weekCompleted(w)} из ${week.tasks.length} сделано</span></div>
-    <div class="weekPanel"><section class="panel"><div class="eyebrow">ЧТО НУЖНО ЗАКРЫТЬ</div>${week.tasks.map(t=>`<div class="weekTask">${taskMarkup(t[0],t[1],'',!!data.milestones[`${w}:${t[0]}`],'week',w)}<small>${esc(t[2])}</small></div>`).join('')}<div class="barOuter" style="margin-top:19px"><div class="barInner" style="width:${Math.round(weekCompleted(w)/week.tasks.length*100)}%"></div></div><div class="muted" style="text-align:right;margin-top:7px">${Math.round(weekCompleted(w)/week.tasks.length*100)}% недели</div></section>
-    <div class="stack"><section class="panel" style="background:#fafafa;border-color:#e4e4e4"><div class="eyebrow">ЦЕЛЬ НЕДЕЛИ</div><h2 style="margin-top:9px">${esc(week.focus)}</h2><p class="muted" style="margin-top:14px">Срок: ${esc(weekDates(w))}</p><div style="border-top:1px solid #dedede;margin-top:14px;padding-top:12px"><span class="tiny">Желаемый ориентир веса (не норматив)</span><div style="font-size:27px;font-weight:850;letter-spacing:-1px">${targetWeights[w].toLocaleString('ru-RU')} кг</div></div></section><section class="panel"><div class="eyebrow">ОТЧЁТ</div><h3 style="margin-top:9px">Итоги недели ${w+1}</h3><textarea class="noteArea" id="weekNote" placeholder="Что улучшилось? Что перенести на следующую неделю?">${esc(data.notes[`week${w}`]||'')}</textarea><p class="tiny">Сохраняется автоматически.</p></section><div class="notice">Вес фиксируется во вкладке «Сегодня» и отображается в «Прогрессе». Цель 65 кг — желаемый ориентир: не ускоряй похудение ценой мышц и восстановления.</div></div></div>`;
-  }
-  function chartSVG(){
-    const entries=Object.entries(data.weights).filter(([d,v])=>d>=data.start&&d<=dateAdd(data.start,90)&&Number.isFinite(Number(v))).sort((a,b)=>a[0].localeCompare(b[0]));
-    if(!entries.length)return '<div class="notice" style="text-align:center;padding:38px 15px">Запиши первый вес во вкладке «Сегодня» — здесь появится график.</div>';
-    const arr=[[data.start,Number(data.initial)],...entries.map(([d,v])=>[d,Number(v)])];
-    const pts=arr.map(([d,v])=>({x:dateDiff(d,data.start),y:v})).filter((p,i,a)=>i===0||a[i-1].x!==p.x);
-    const vals=pts.map(p=>p.y);const yMax=Math.ceil(Math.max(...vals,Number(data.initial),Number(data.goal))+1);const yMin=Math.floor(Math.min(...vals,Number(data.goal))-1);
-    const X=x=>44+Math.min(90,Math.max(0,x))/90*605,Y=y=>24+(yMax-y)/(yMax-yMin)*206;
-    const lines=[0,.25,.5,.75,1].map(t=>{const y=yMax-t*(yMax-yMin);return `<line x1="44" y1="${Y(y)}" x2="649" y2="${Y(y)}" stroke="#ebebeb" stroke-width="1"/><text x="35" y="${Y(y)+4}" text-anchor="end">${y.toFixed(0)}</text>`;}).join('');
-    const path=pts.map((p,i)=>`${i?'L':'M'}${X(p.x).toFixed(2)},${Y(p.y).toFixed(2)}`).join(' ');
-    const goalY=Y(Number(data.goal));
-    return `<svg class="chart" viewBox="0 0 670 275" role="img" aria-label="Изменение веса: ${esc(pts.map(p=>p.y+' кг').join(', '))}">${lines}<line x1="44" y1="${goalY}" x2="649" y2="${goalY}" stroke="#999999" stroke-width="1.5" stroke-dasharray="5 5"/><text x="649" y="${goalY-7}" text-anchor="end" fill="#666666" style="font-weight:800">Желаемая цель ${esc(data.goal)} кг</text><path d="${path}" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${i===pts.length-1?5:3}" fill="${i===pts.length-1?'#111111':'#111111'}" stroke="#fff" stroke-width="1.4"/>`).join('')}${[0,4,8,12].map(i=>`<text x="${X(i*7)}" y="260" text-anchor="middle">${i===0?'СТАРТ':'Н'+(i+1)}</text>`).join('')}</svg>`;
-  }
-  function renderProgress(){
-    const dates=Object.keys(data.weights).sort();const last=dates.length?Number(data.weights[dates.at(-1)]):null;
-    const diff=last===null?null:Number((last-Number(data.initial)).toFixed(1));
-    const completed=weeks.reduce((n,v,i)=>n+weekCompleted(i),0),all=weeks.reduce((n,v)=>n+v.tasks.length,0);
-    const history=dates.slice(-10).reverse().map(d=>`<div class="historyRow"><span>${esc(localFmt(d,{day:'numeric',month:'short'}))}</span><b>${esc(data.weights[d])} кг</b></div>`).join('');
-    $('#page-progress').innerHTML=`<div class="secHead"><div class="eyebrow">ЦИФРЫ БЕЗ ДАВЛЕНИЯ</div><h1>Твой прогресс.</h1><p class="sub">Ты работаешь над внешностью, дисциплиной и реальными модельными материалами.</p></div>
-    <div class="progressTop"><div class="stat"><span class="eyebrow">СТАРТ</span><strong>${esc(data.initial)} <span style="font-size:.5em">кг</span></strong><small>Исходный вес</small></div><div class="stat"><span class="eyebrow">ПОСЛЕДНИЙ ЗАМЕР</span><strong>${last??'—'} ${last===null?'':'<span style="font-size:.5em">кг</span>'}</strong><small>${diff===null?'Пока нет замеров':(diff>0?'+':'')+diff+' кг от старта'}</small></div><div class="stat"><span class="eyebrow">ПЛАН</span><strong>${completed}<span style="font-size:.5em">/${all}</span></strong><small>Закрытых недельных задач</small></div></div>
-    <div class="twoCols"><div class="stack"><section class="panel"><div class="panelHeader"><div><div class="eyebrow">ГРАФИК</div><h2 style="margin-top:8px">Изменение веса</h2></div><span class="weekChip">ЖЕЛАЕМАЯ ЦЕЛЬ ${esc(data.goal)} КГ</span></div>${chartSVG()}<p class="fineprint">Смотри на среднюю динамику, а не отдельные дни. Внешний вид, здоровье и сохранение мышц важнее числа на весах.</p></section>
-    <section class="panel"><div class="eyebrow">ЖУРНАЛ</div><h2 style="margin:8px 0">Последние замеры</h2>${history||'<p class="muted">Пока нет записей.</p>'}</section></div>
-    <div class="stack"><section class="panel"><div class="eyebrow">НАСТРОЙКИ</div><h2 style="margin-top:8px">Мой проект</h2><div class="settingRow"><div><b>Дата старта</b><div class="tiny">План длится 91 день</div></div><input class="simpleInput" type="date" id="startDate" value="${esc(data.start)}"></div><div class="settingRow"><div><b>Стартовый вес</b><div class="tiny">В килограммах</div></div><input class="simpleInput" type="number" min="40" max="180" step="0.1" id="startWeight" value="${esc(data.initial)}"></div><div class="settingRow"><div><b>Желаемый вес</b><div class="tiny">Пересматривай при необходимости</div></div><input class="simpleInput" type="number" min="40" max="180" step="0.1" id="goalWeight" value="${esc(data.goal)}"></div><button class="softBtn" id="saveSettings" style="margin-top:18px">Сохранить настройки</button><p class="fineprint">При смене даты старта ранее сделанные дневные отметки останутся на своих датах.</p></section>
-    <section class="panel"><div class="eyebrow">ВАШИ ДАННЫЕ</div><h2 style="margin-top:8px">Резервная копия</h2><p class="muted">Все отметки хранятся в браузере этого устройства. Скачивай копию раз в неделю, особенно если пользуешься iPhone.</p><div class="btnLine" style="margin-top:17px"><button class="primaryBtn" data-action="export">↓ Скачать копию</button><button class="softBtn" data-action="import">Восстановить</button></div><p class="tiny" style="margin-top:13px">Не очищай данные браузера без резервной копии. Данные не синхронизируются между устройствами.</p></section>
-    <div class="notice">* Цель 65 кг — твоё пожелание, не медицинская рекомендация. При росте 180 см ты уже находишься в диапазоне нормального веса. Снижение на 10 кг за 13 недель стоит согласовать со специалистом; не гонись за графиком ценой восстановления.</div></div></div>`;
-  }
-  function render(){nav();$('#headerCaption').textContent=`НЕДЕЛЯ ${currentWeek()+1} / 13`;$('#page-today').hidden=page!=='today';$('#page-weeks').hidden=page!=='weeks';$('#page-progress').hidden=page!=='progress';if(page==='today')renderToday();else if(page==='weeks')renderWeeks();else renderProgress();}
-  document.addEventListener('click',e=>{
-    const nav=e.target.closest('[data-nav]');if(nav){page=nav.dataset.nav;if(nav.dataset.week!==undefined)weekChoice=Number(nav.dataset.week);render();window.scrollTo({top:0,behavior:'smooth'});return;}
-    const wBtn=e.target.closest('[data-weekselect]');if(wBtn){weekChoice=Number(wBtn.dataset.weekselect);render();$('#weekSelector')?.children[weekChoice]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});return;}
-    const action=e.target.closest('[data-action]');if(!action)return;
-    const a=action.dataset.action,d=todayDate();
-    if(a==='prevDay'||a==='nextDay'){manualDate=dateAdd(d,a==='prevDay'?-1:1);render();return;}
-    if(a==='workout'){data.workouts[d]=true;save();render();toast('Тренировка записана');return;}
-    if(a==='undoWorkout'){delete data.workouts[d];save();render();toast('Запись отменена');return;}
-    if(a==='export'){
-      const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const l=document.createElement('a');l.href=url;l.download=`model13-backup-${currentDate()}.json`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Резервная копия скачана');return;
-    }
-    if(a==='import'){$('#importFile').click();}
-  });
-  document.addEventListener('change',e=>{
-    if(e.target.matches('input[data-kind="daily"]')){const d=todayDate();data.habits[d] ||= {};data.habits[d][e.target.dataset.id]=e.target.checked;save();render();return;}
-    if(e.target.matches('input[data-kind="week"]')){const w=Number(e.target.dataset.week),key=`${w}:${e.target.dataset.id}`;data.milestones[key]=e.target.checked;save();render();return;}
-  });
-  document.addEventListener('input',e=>{
-    if(e.target.id==='dayNote'){data.notes[todayDate()]=e.target.value;save();}
-    if(e.target.id==='weekNote'){data.notes[`week${selectedWeek()}`]=e.target.value;save();}
-  });
-  document.addEventListener('submit',e=>{
-    if(e.target.id!=='weightForm')return;e.preventDefault();const n=Number($('#todayWeight').value.replace(',','.'));
-    if(!Number.isFinite(n)||n<40||n>180){toast('Введи вес от 40 до 180 кг');return;}
-    data.weights[todayDate()]=Number(n.toFixed(1));save();render();toast('Вес сохранён');
-  });
-  document.addEventListener('click',e=>{
-    if(e.target.id!=='saveSettings')return;
-    const start=$('#startDate').value,initial=Number($('#startWeight').value),goal=Number($('#goalWeight').value);
-    if(!/^\d{4}-\d\d-\d\d$/.test(start)||!Number.isFinite(initial)||!Number.isFinite(goal)||initial<40||goal<40||initial>180||goal>180){toast('Проверь введённые значения');return;}
-    if(start!==data.start&&!confirm('Сменить дату старта? Дневные отметки останутся на прежних датах.'))return;
-    data.start=start;data.initial=initial;data.goal=goal;manualDate=null;weekChoice=null;save();render();toast('Настройки сохранены');
-  });
-  $('#importFile').addEventListener('change',async e=>{
-    const file=e.target.files?.[0];if(!file)return;
-    try{const o=JSON.parse(await file.text());if(o.version!==1||typeof o.start!=='string'||!/^\d{4}-\d\d-\d\d$/.test(o.start)||!['habits','workouts','milestones','weights','notes'].every(k=>o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k]))||!Number.isFinite(Number(o.initial))||!Number.isFinite(Number(o.goal)))throw Error('format');
-      if(confirm('Заменить текущие отметки данными из резервной копии?')){data=Object.assign(defaultData(),o);manualDate=null;weekChoice=null;page='today';save();render();toast('Данные восстановлены');}
-    }catch(err){toast('Файл не похож на копию MODEL / 13');}finally{e.target.value='';}
-  });
-  render();
+
+const mainIds=['food','sleep','detox','skin','face','photo','motion'];
+const optionalIds=['client','study'];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateUTC=s=>new Date(s+'T12:00:00Z');
+function addDays(s,n){const d=dateUTC(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function daysBetween(a,b){return Math.round((dateUTC(a)-dateUTC(b))/86400000);}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function clamp(n,min,max){return Math.max(min,Math.min(max,n));}
+function format(s){return dateUTC(s).toLocaleDateString('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'});}
+function read(){try{const obj=JSON.parse(localStorage.getItem(KEY));if(obj&&obj.version===1)return Object.assign(defaults(),obj);}catch(e){}return defaults();}
+let data=read(), selectedDate=null, selectedWeek=null, timer=null;
+function day(){const d=selectedDate||today();return d<data.start?data.start:d>addDays(data.start,90)?addDays(data.start,90):d;}
+function weekFor(s){return clamp(Math.floor(daysBetween(s,data.start)/7),0,12);}
+function currentWeek(){return weekFor(day());}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true;}catch(e){notify('Не удалось сохранить');return false;}}
+function notify(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),2300);}
+function isChecked(d,id){return !!(data.habits[d]&&data.habits[d][id]);}
+function doneCount(d){return mainIds.filter(id=>isChecked(d,id)).length;}
+function finishedDays(){return Object.keys(data.habits).filter(d=>d>=data.start&&d<=addDays(data.start,90)&&mainIds.every(id=>isChecked(d,id))).length;}
+function box(id,name,checked,kind,subtitle){const lab=document.createElement('label');lab.className='task'+(kind==='week'?' weekitem':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=checked;cb.dataset.kind=kind;cb.dataset.id=id;const txt=document.createElement('span');txt.textContent=name;if(subtitle){const sub=document.createElement('small');sub.textContent=subtitle;txt.appendChild(sub);}lab.append(cb,txt);return lab;}
+function render(){
+  const d=day(),n=clamp(daysBetween(d,data.start)+1,1,91),w=currentWeek(),wc=selectedWeek==null?w:selectedWeek;
+  $('dayNumber').textContent='День '+n+' / 91';
+  $('countdown').textContent='Осталось '+Math.max(0,91-n)+' дн. · Неделя '+(w+1)+' / 13';
+  $('elapsed').style.width=(n/91*100)+'%';
+  $('date').textContent=format(d);
+  $('prevDay').disabled=d<=data.start;
+  $('nextDay').disabled=d>=today()||d>=addDays(data.start,90);
+  $('dayCount').textContent=doneCount(d)+' / '+mainIds.length;
+  $('dailyBar').style.width=(doneCount(d)/mainIds.length*100)+'%';
+  $('finished').textContent=finishedDays()+' завершённых дней';
+  const list=$('dailyList');list.replaceChildren();
+  for(const id of mainIds){const h=habits.find(x=>x.id===id);list.appendChild(box(id,h.title,isChecked(d,id),'day'));}
+  const optional=$('optionalList');optional.replaceChildren();
+  for(const id of optionalIds){const h=habits.find(x=>x.id===id);optional.appendChild(box(id,h.title,isChecked(d,id),'day'));}
+  const training=box('train','Тренировка (по расписанию)',!!data.workouts[d],'train');
+  optional.appendChild(training);
+  const trainDays=Object.keys(data.workouts).filter(x=>data.workouts[x]&&weekFor(x)===w&&x>=data.start&&x<=addDays(data.start,90)).length;
+  $('trainCount').textContent=trainDays+' / 3 тренировки на этой неделе';
+  const week=weeks[wc],completed=week.tasks.filter(t=>data.milestones[wc+':'+t[0]]).length;
+  $('weekSelect').value=String(wc+1);
+  $('weekName').textContent=week.name;
+  $('weekFocus').textContent=week.focus;
+  $('weekCount').textContent=completed+' / '+week.tasks.length;
+  $('weekProgress').style.width=(completed/week.tasks.length*100)+'%';
+  const wl=$('weekList');wl.replaceChildren();
+  for(const t of week.tasks)wl.appendChild(box(t[0],t[1],!!data.milestones[wc+':'+t[0]],'week',t[2]));
+  $('lastWeight').textContent=data.weights[d]?'Вес за '+format(d)+': '+data.weights[d]+' кг':'Вес (необязательно)';
+  $('weight').value=data.weights[d]==null?'':data.weights[d];
+  $('startDate').value=data.start;
+}
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.kind==='day'){const d=day();data.habits[d]=data.habits[d]||{};data.habits[d][el.dataset.id]=el.checked;save();render();}
+  if(el.dataset.kind==='train'){if(el.checked)data.workouts[day()]=true;else delete data.workouts[day()];save();render();}
+  if(el.dataset.kind==='week'){const w=selectedWeek==null?currentWeek():selectedWeek;data.milestones[w+':'+el.dataset.id]=el.checked;save();render();}
+  if(el.id==='weekSelect'){selectedWeek=Number(el.value)-1;render();}
+});
+$('prevDay').onclick=()=>{selectedDate=addDays(day(),-1);selectedWeek=null;render();};
+$('nextDay').onclick=()=>{selectedDate=addDays(day(),1);selectedWeek=null;render();};
+$('weightForm').onsubmit=e=>{e.preventDefault();const raw=$('weight').value.trim().replace(',','.');if(!raw){delete data.weights[day()];save();render();notify('Запись очищена');return;}const v=Number(raw);if(!Number.isFinite(v)||v<40||v>180){notify('Проверь вес');return;}data.weights[day()]=Number(v.toFixed(1));save();render();notify('Сохранено');};
+$('saveStart').onclick=()=>{const v=$('startDate').value;if(!/^\d{4}-\d\d-\d\d$/.test(v)){notify('Проверь дату');return;}if(v!==data.start&&!confirm('Изменить начало? Старые отметки останутся привязаны к прежним датам.'))return;data.start=v;selectedDate=null;selectedWeek=null;save();render();};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='model13-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+$('import').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.version!==1||!/\d{4}-\d\d-\d\d/.test(o.start)||!['habits','workouts','milestones','weights','notes'].every(k=>o[k]&&typeof o[k]==='object'))throw Error('format');if(confirm('Восстановить копию и заменить текущие отметки?')){data=Object.assign(defaults(),o);selectedDate=null;selectedWeek=null;save();render();notify('Восстановлено');}}catch(err){notify('Не удалось прочитать копию');}e.target.value='';};
+render();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
