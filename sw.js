@@ -1,3 +1,6 @@
-// Retire the old worker without touching other apps' caches on this origin.
-self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',event=>event.waitUntil(self.registration.unregister()));
+const CACHE='mfpi-shell-v3-20261209';
+const BASE=new URL('./',self.location.href);
+const FILES=['index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES.map(f=>new Request(new URL(f,BASE),{cache:'reload'})));await self.skipWaiting()})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('mfpi-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==BASE.origin||!u.pathname.startsWith(BASE.pathname))return;const rel=u.pathname.slice(BASE.pathname.length);if(r.mode==='navigate'&&(rel===''||rel==='index.html')){e.respondWith((async()=>{const c=await caches.open(CACHE);try{const response=await fetch(r);if(response.ok){await c.put(new URL('index.html',BASE),response.clone());return response}}catch{}return await c.match(new URL('index.html',BASE))||Response.error()})());return}if(FILES.includes(rel))e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(new URL(rel,BASE))||fetch(r)})())});
