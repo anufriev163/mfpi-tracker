@@ -1,9 +1,10 @@
 {
-  "name": "MFPI — личная система развития",
+  "name": "MFPI — личное пространство",
   "short_name": "MFPI",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f8fbff",
-  "theme_color": "#f8fbff",
-  "description": "Трекер четырёх направлений: Main, Finance, Perspective, Involvement."
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "description": "Личный центр управления направлениями, деньгами, развитием и нагрузкой."
 }
