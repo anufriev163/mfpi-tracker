@@ -222,8 +222,8 @@ async function offlineStatus(){const el=$('#offline-status');if(!el)return;try{c
 function syncOtherTab(){
  const current=rawStorage();if(current===knownRaw)return 'unchanged';
  const remote=parseSnapshot(current),prior=parseSnapshot(knownRaw);
- const clean=prior&&JSON.stringify(S)===JSON.stringify(normalize(prior));
- if(!storageConflict&&!locked&&remote&&clean&&drafts.size===0&&!editingTask&&!editingMoney&&!editingLearning&&!editingRule){
+ const serialized=JSON.stringify(S),clean=prior&&(serialized===knownRaw||serialized===JSON.stringify(normalize(prior)));
+ if(!storageConflict&&!locked&&remote&&clean&&drafts.size===0&&!editingTask&&!editingMoney&&!editingLearning&&!editingRule&&!document.querySelector('dialog[open]')?.open){
   if(noteTimer!==null){clearTimeout(noteTimer);noteTimer=null}S=normalize(remote);knownRaw=current;undoState=null;showConflict();render();return 'synced'
  }
  storageConflict=true;showConflict();return 'conflict'
