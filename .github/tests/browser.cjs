@@ -15,10 +15,10 @@ async function run(){
  const add=async text=>{await page.locator('#task-form input[name=text]').fill(text);await page.locator('#task-form button').click()};
  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mfpi.v2')));
  const check=(name,value)=>{assert.ok(value,name);console.log('PASS '+name)};
- await page.goto(base);await visible('#task-form');
+ await page.goto(base);await visible('#task-form');check('persistent navigation',await page.locator('#bottom-nav button').count()===5);
  check('light theme despite dark OS',await page.evaluate(()=>getComputedStyle(document.body).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(document.documentElement).colorScheme.includes('light')));
  check('mobile viewport has no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
- await add('Test task');await visible('.task-toggle');check('task persisted',Object.values((await saved()).days).some(d=>d.tasks.some(t=>t.text==='Test task')));
+ await page.locator('.task-categories label').filter({hasText:'Для себя'}).click();await add('Test task');await visible('.task-toggle');check('category saved',Object.values((await saved()).days).some(d=>d.tasks.some(t=>t.text==='Test task'&&t.type==='Для себя')));check('task persisted',Object.values((await saved()).days).some(d=>d.tasks.some(t=>t.text==='Test task')));
  await page.locator('.task-toggle').click();await visible('#finished-panel');await page.locator('#undo button').click();await visible('.task-toggle');check('completion undo',await page.locator('.task-toggle').getAttribute('aria-pressed')==='false');
  await page.locator('#task-form input[name=text]').fill('Draft');await page.locator('[data-nav=money]').click();await page.locator('[data-nav=today]').click();check('draft survives navigation',await page.locator('#task-form input[name=text]').inputValue()==='Draft');
  await page.locator('#note-panel summary').click();await page.locator('#note-form textarea').fill('Offline note');check('note autosaved',Object.values((await saved()).days).some(d=>d.note==='Offline note'));
