@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Test MFPI
+        run: node .github/tests/mfpi.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
