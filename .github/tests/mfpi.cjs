@@ -26,6 +26,7 @@ function runTests(html){
  check('replacement blocked during conflict',!allowReplacement());
  storageConflict=false;knownRaw=rawStorage();const before=JSON.stringify(S);S.profile.name='Edited';check('replacement blocked after local edit',!allowReplacement(before));
  check('return to today available outside calendar',(()=>{date=addDays(key(),-1);weekOpen=false;return today().includes('Вернуться к сегодня')&&!today().includes('class="week"')})());
+ check('valid snapshot',validSnapshot(S));check('reject malformed v2',!validSnapshot({version:2,profile:{},days:[],finance:{entries:[]},learning:[]}));check('skip damaged newest backup',firstValidSnapshot([{data:'invalid'},{data:JSON.stringify(S)}]).profile.name===S.profile.name);check('reject incomplete backup',parseSnapshot('{"version":2}')===null);storageConflict=false;localStorage.setItem(KEY,'broken-json');knownRaw=rawStorage();check('damaged raw preserved on replacement',writeLocal(JSON.stringify(S))&&localStorage.getItem('mfpi.damaged')==='broken-json');
  for(const [name,f] of Object.entries({today,path,finances,growth,state,settings}))check('render '+name,f().length>100);
  return results;`);
  const results=tests(doc,storage,{randomUUID:()=>String(Math.random())},{},{scrollTo(){}},()=>true,class{constructor(f){this.f=f.fields}get(k){return this.f[k]??null}},listeners);
