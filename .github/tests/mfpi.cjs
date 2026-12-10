@@ -23,6 +23,9 @@ function runTests(html){
  submit('money-form',{amount:'2500',kind:'income',text:'Later',date:'2027-01-03',status:'pending'});check('forecast',totals().forecast===7500);click('toggle-money',1);check('accounted payment',totals().actual===7500);click('toggle-money',1);check('original date preserved',S.finance.entries[1].date==='2027-01-03'&&totals().actual===5000);
  submit('learn-form',{text:'Old',date:'2026-12-09'});openLearning(0);submit('edit-learning-form',{text:'New',date:'2026-12-09'});check('edit learning',S.learning[0].text==='New');click('undo',0);check('undo learning',S.learning[0].text==='Old');
  localStorage.setItem(KEY,JSON.stringify({...S,profile:{...S.profile,name:'Other'}}));submit('task-form',{text:'Local'});check('protect other tab',storageConflict&&JSON.parse(localStorage.getItem(KEY)).profile.name==='Other');check('local edit retained',day().tasks.some(t=>t.text==='Local'));
+ check('replacement blocked during conflict',!allowReplacement());
+ storageConflict=false;knownRaw=rawStorage();const before=JSON.stringify(S);S.profile.name='Edited';check('replacement blocked after local edit',!allowReplacement(before));
+ check('return to today available outside calendar',(()=>{date=addDays(key(),-1);weekOpen=false;return today().includes('Вернуться к сегодня')&&!today().includes('class="week"')})());
  for(const [name,f] of Object.entries({today,path,finances,growth,state,settings}))check('render '+name,f().length>100);
  return results;`);
  const results=tests(doc,storage,{randomUUID:()=>String(Math.random())},{},{scrollTo(){}},()=>true,class{constructor(f){this.f=f.fields}get(k){return this.f[k]??null}},listeners);
