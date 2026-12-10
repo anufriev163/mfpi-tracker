@@ -15,7 +15,7 @@ async function run(){
  const add=async text=>{await page.locator('#task-form input[name=text]').fill(text);await page.locator('#task-form button').click()};
  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mfpi.v2')));
  const check=(name,value)=>{assert.ok(value,name);console.log('PASS '+name)};
- await page.goto(base);await visible('#task-form');check('persistent navigation',await page.locator('#bottom-nav button').count()===5);
+ await page.goto(base);await visible('#task-form');check('persistent navigation',await page.locator('#bottom-nav button').count()===5);check('recovery screen hidden after load',await page.locator('#recovery-screen').isHidden());
  check('light theme despite dark OS',await page.evaluate(()=>getComputedStyle(document.body).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(document.documentElement).colorScheme.includes('light')));
  check('mobile viewport has no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await page.locator('.category-tabs button').filter({hasText:'Для себя'}).click();await add('Test task');await visible('.task-toggle');check('category saved',Object.values((await saved()).days).some(d=>d.tasks.some(t=>t.text==='Test task'&&t.type==='Для себя')));check('task persisted',Object.values((await saved()).days).some(d=>d.tasks.some(t=>t.text==='Test task')));
