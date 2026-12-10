@@ -16,7 +16,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  browser:
+    uses: ./.github/workflows/browser.yml
+    permissions:
+      contents: read
   deploy:
+    needs: browser
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

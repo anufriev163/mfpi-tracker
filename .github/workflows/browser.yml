@@ -1,7 +1,6 @@
 name: MFPI browser tests
 on:
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
